@@ -24,4 +24,45 @@ function()
                  or vim.fn.search([[\v^(\t+ | +\t)]], 'nw') > 0
   return mixed and 'MI' or ''
 end
-````
+```
+
+### Using external source for branch
+If you have other plugins installed that keep track of
+branch info . lualine can reuse that info.
+- ***vim-fugitive***
+
+```lua
+  lualine_b = { {'FugitiveHead', icon = ''}, },
+```
+
+- ***gitsigns.nvim***
+
+```lua
+    lualine_b = { {'b:gitsigns_head', icon = ''}, },
+```
+
+### Using external source for diff
+If you have other plugins installed that keep track of
+info. lualine can reuse that info. And you don't need
+to have two separate plugins doing the same thing.
+
+- ***gitsigns.nvim***
+
+```lua
+local function diff_source()
+  local gitsigns = vim.b.gitsigns_status_dict
+  if gitsigns then
+    return {
+      added = gitsigns.added,
+      modified = gitsigns.changed,
+      removed = gitsigns.removed
+    }
+  end
+end
+
+require'lualine'.setup {
+  sections = {
+    lualine_b = { {'diff', source = diff_source}, },
+  }
+}
+```
