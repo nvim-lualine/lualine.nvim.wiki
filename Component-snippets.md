@@ -26,6 +26,20 @@ function()
 end
 ```
 
+### keymap
+Show short name of currently active keymap.
+See `:h keymap`
+
+```lua
+local function keymap()
+  if vim.opt.iminsert:get() > 0 and vim.b.keymap_name then
+    return '⌨ ' .. vim.b.keymap_name
+  end
+  return ''
+end
+
+```
+
 ### Using external source for branch
 If you have other plugins installed that keep track of
 branch info . lualine can reuse that info.
