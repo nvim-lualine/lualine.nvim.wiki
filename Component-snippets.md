@@ -27,7 +27,7 @@ end
 ```
 
 ### keymap
-Show short name of currently active keymap.
+Shows short name of currently active keymap.
 See `:h keymap`
 
 ```lua
