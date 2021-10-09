@@ -1,5 +1,6 @@
-Plugins can provide new components or themes.
+Plugins can provide new components, extensions or themes.
 
+### Currently available plugins
 The following is a list of currently available plugins (feel free to add your own!):
 
 | Extension                                                             | Description                                                                    |
