@@ -44,7 +44,7 @@ If you like it that's your reason for use]ing it right there. If you don't
 you can go ahead and explore the other options, enjoy.
 
 
-### Instalation:
+### Installation:
 
 Grab your favorite plugin manager and add lualine in your plugin list.
 
