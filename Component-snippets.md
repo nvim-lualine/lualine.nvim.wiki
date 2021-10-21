@@ -69,7 +69,7 @@ nnoremap <silent> <leader>w8 :8wincmd w <cr>
 nnoremap <silent> <leader>w9 :9wincmd w <cr>
 nnoremap <silent> <leader>w0 :10wincmd w <cr>
 ```
-Then by checking the lualine window number you can directly jump to it.
+Then by knowing the window number in your lualine you can directly jump to it.
 
 ### Using external source for branch
 If you have other plugins installed that keep track of
