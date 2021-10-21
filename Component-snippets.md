@@ -40,6 +40,37 @@ end
 
 ```
 
+### Adding window number
+
+This is quite useful to quickly switch between multiple windows.
+
+```lua
+local function window()
+  return vim.api.nvim_win_get_number(0)
+end
+
+require'lualine'.setup {
+  sections = {
+    lualine_a = { window },
+  }
+}
+
+```
+Add key bindings similar to the following:
+```
+nnoremap <silent> <leader>w1 :1wincmd w <cr>
+nnoremap <silent> <leader>w2 :2wincmd w <cr>
+nnoremap <silent> <leader>w3 :3wincmd w <cr>
+nnoremap <silent> <leader>w4 :4wincmd w <cr>
+nnoremap <silent> <leader>w5 :5wincmd w <cr>
+nnoremap <silent> <leader>w6 :6wincmd w <cr>
+nnoremap <silent> <leader>w7 :7wincmd w <cr>
+nnoremap <silent> <leader>w8 :8wincmd w <cr>
+nnoremap <silent> <leader>w9 :9wincmd w <cr>
+nnoremap <silent> <leader>w0 :10wincmd w <cr>
+```
+Then by checking the lualine window number you can directly jump to it.
+
 ### Using external source for branch
 If you have other plugins installed that keep track of
 branch info . lualine can reuse that info.
