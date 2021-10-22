@@ -29,7 +29,7 @@ Those aren't an issue with lualine.
 
 galaxyline & feline.nvim provides more control over statusline. They can be used
 as a library to build your custom statusline. As 
-[evil_lualine](https://github.com/shadmansaleh/lualine.nvim/blob/master/examples/evil_lualine.lua)
+[evil_lualine](https://github.com/nvim-lualine/lualine.nvim/blob/master/examples/evil_lualine.lua)
 shows lualine can be used like that too at least to some extent.
 But still if you want that I'd definitely recommend taking a look at them.
 The down side of building statusline that way is you need to specify everything.
@@ -50,25 +50,25 @@ Grab your favorite plugin manager and add lualine in your plugin list.
 
 - ***Packer***
 ```lua
-use { 'shadmansaleh/lualine.nvim',
+use { 'nvim-lualine/lualine.nvim',
   requires = {'kyazdani42/nvim-web-devicons', opt = true}
 }
 ```
 - ***VimPlug***
 ```vim
-Plug 'shadmansaleh/lualine.nvim'
+Plug 'nvim-lualine/lualine.nvim'
 Plug 'kyazdani42/nvim-web-devicons'
 ```
 
 - ***paq.nvim***
 ```lua
 require'paq' {
-  'shadmansaleh/lualine.nvim',
+  'nvim-lualine/lualine.nvim',
   'kyazdani42/nvim-web-devicons'
 }
 ```
 - ***Dein.vim***
 ```vim
-call dein#add('shadmansaleh/lualine.nvim')
+call dein#add('nvim-lualine/lualine.nvim')
 call dein#add('kyazdani42/nvim-web-devicons')
 ```
