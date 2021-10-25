@@ -54,6 +54,7 @@ require'lualine'.setup {
     lualine_a = { window },
   }
 }
+```
 
 ### Using external source for branch
 If you have other plugins installed that keep track of
