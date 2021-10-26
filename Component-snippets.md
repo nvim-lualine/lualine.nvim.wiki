@@ -96,3 +96,26 @@ require'lualine'.setup {
   }
 }
 ```
+
+### Display EOL fileformat as CRLF
+
+Display the fileformat section as CRLF instead of icons or unix/dos/mac
+
+```lua
+require'lualine'.setup {
+  sections = {
+    lualine_x = {
+      {
+        'fileformat',
+        icons_enabled = true,
+        symbols = {
+          unix = 'LF',
+          dos = 'CRLF',
+          mac = 'CR',
+        },
+      },
+    },
+  },
+}
+
+```
