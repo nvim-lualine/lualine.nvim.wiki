@@ -5,24 +5,41 @@ nice component snippets that you want to share. You can add proposal
 to get them added here.
 
 ### Trailing whitespaces
-Shows 'TW' in lualine when there are trailing white space in current
-buffer.
+Shows 'TW:line' in lualine when there are trailing
+white space in current buffer.
 ```lua
 function()
-  return vim.fn.search([[\s\+$]], 'nw') ~= 0 and 'TW' or ''
+  local space = vim.fn.search([[\s\+$]], 'nwc')
+  return space ~= 0 and "TW:"..space or ""
 end
 ```
 
 ### Mixed indent
-Shows 'MI' in lualine when both tab and spaces are used for indenting
+Shows 'MI:line' in lualine when both tab and spaces are used for indenting
 current buffer.
 ```lua
 function()
-  local space_indent = vim.fn.search([[\v^ +]], 'nw') > 0
-  local tab_indent = vim.fn.search([[\v^\t+]], 'nw') > 0
-  local mixed = (space_indent and tab_indent)
-                 or vim.fn.search([[\v^(\t+ | +\t)]], 'nw') > 0
-  return mixed and 'MI' or ''
+  local space_pat = [[\v^ +]]
+  local tab_pat = [[\v^\t+]]
+  local space_indent = vim.fn.search(space_pat, 'nwc')
+  local tab_indent = vim.fn.search(tab_pat, 'nwc')
+  local mixed = (space_indent > 0 and tab_indent > 0)
+  local mixed_same_line
+  if not mixed then
+    mixed_same_line = vim.fn.search([[\v^(\t+ | +\t)]], 'nwc')
+    mixed = mixed_same_line > 0
+  end
+  if not mixed then return '' end
+  if mixed_same_line ~= nil and mixed_same_line > 0 then
+     return 'MI:'..mixed_same_line
+  end
+  local space_indent_cnt = vim.fn.searchcount({pattern=space_pat, max_count=1e3}).total
+  local tab_indent_cnt =  vim.fn.searchcount({pattern=tab_pat, max_count=1e3}).total
+  if space_indent_cnt > tab_indent_cnt then
+    return 'MI:'..tab_indent
+  else
+    return 'MI:'..space_indent
+  end
 end
 ```
 
