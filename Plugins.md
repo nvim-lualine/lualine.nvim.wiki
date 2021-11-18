@@ -33,3 +33,6 @@ The following is a list of currently available plugins (feel free to add your ow
 You only need to have the folders that you need . For example if
 you want to only provide only one component you will just need to
 ensure your component file is in `/lua/lualine/components/` folder.
+
+### Checkout
+- [Writting a theme](Writting-a-theme)
