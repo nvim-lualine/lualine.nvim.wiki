@@ -35,4 +35,4 @@ you want to only provide only one component you will just need to
 ensure your component file is in `/lua/lualine/components/` folder.
 
 ### Checkout
-- [Writting a theme](Writting-a-theme)
+- [Writting a theme](Writing-a-theme)
