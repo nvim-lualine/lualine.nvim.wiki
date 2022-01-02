@@ -19,3 +19,11 @@ _G.Tabline_timer:start(0,             -- never timeout
                                             vim.api.nvim_command('redrawtabline')
                                          end))
 ```
+
+To fix the tabline redraw only at startup (rather than every 1000ms), the below can be used:
+
+```lua
+vim.defer_fn(function()
+  vim.api.nvim_command('redrawtabline')
+end, 0)
+```
