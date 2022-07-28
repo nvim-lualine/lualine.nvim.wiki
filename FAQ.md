@@ -1,21 +1,14 @@
-### My tabline updates infrequently
+### My statusline/tabline/winbar updates infrequently
 
-Lualine itself doesn't trigger any statusline or tabline redraw. Instead when
-neovim tries to redraw tabline/statusline lualine provides what to redraw.
-And neovim doesn't update tabline very often. If you don't like the default
-behavior, you can trigger statusline redraw with `:redrawstatus` and tabline
-redraw with `:redrawtabline`. You can set a timer to update tabline every
-1000ms with following snippet.
-
+By default lualine updates statusline, tabline & winbar every 1s. If you need faster update you can configure the update time with refresh option.
 ```lua
-if _G.Tabline_timer == nil then
-  _G.Tabline_timer = vim.loop.new_timer()
-else
-  _G.Tabline_timer:stop()
-end
-_G.Tabline_timer:start(0,             -- never timeout
-                       1000,          -- repeat every 1000 ms
-                       vim.schedule_wrap(function() -- updater function
-                                            vim.api.nvim_command('redrawtabline')
-                                         end))
+require('lualine').setup({
+  options = {
+    refresh = {
+      statusline = 200,  -- Note these are in mili second and default is 1000
+      tabline = 500,
+      winbar = 300,
+    }
+  }
+}
 ```
