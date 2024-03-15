@@ -7,6 +7,7 @@ The following is a list of currently available plugins (feel free to add your ow
 |-----------------------------------------------------------------------|--------------------------------------------------------------------------------|
 | [lualine-lsp-progress](https://github.com/arkav/lualine-lsp-progress) | statusline component for LSP progress messages |
 | [copilot-lualine](https://github.com/AndreM222/copilot-lualine) |  status icon for copilot.lua  |
+| [harpoon-lualine](https://github.com/letieu/harpoon-lualine) | see [harpoon](https://github.com/ThePrimeagen/harpoon) status in lualine |
 
 
 
